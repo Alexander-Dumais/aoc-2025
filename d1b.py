@@ -12,23 +12,19 @@ def read_input(filename):
 
 def rotations(lines, loc=50):
     count = 0
-    remainder = 0
     for line in lines:
 
-        count += (loc + int(line[1:])) // 100
-        remainder = int(line[1:]) % 100
-        print("remainder ", remainder)
 
         if line[0] == 'L':
-            count -= (loc + int(line[1:])) // 100
-            remainder = int(line[1:]) % 100
-            loc = (loc - remainder) % 100
+            change = (loc - int(line[1:]))
+            count += abs(change // 100)
         else:
-            loc = (loc + remainder) % 100
-        
-        if loc == 0:
-            count += 1
-        print("loc ", loc)
+            change = (loc + int(line[1:]))
+            count += change // 100
+        loc = change % 100
+       
+        print('loc ', loc)
+        print('count ', count)
 
     return count
 
@@ -36,4 +32,4 @@ if __name__ == '__main__':
     getfile = input()
     lines = read_input(getfile)
     result = rotations(lines)
-    print(result)
+    print('final result ', result)
