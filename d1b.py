@@ -12,19 +12,31 @@ def read_input(filename):
 
 def rotations(lines, loc=50):
     count = 0
+    dial_size = 100
     for line in lines:
+        rotations_val = int(line[1:])
 
-
+        # Lol I hate this. It feels like it should have been so easy
         if line[0] == 'L':
-            change = (loc - int(line[1:]))
-            count += abs(change // 100)
+            true_loc = (loc - rotations_val)
+            if loc == 0: 
+                count += rotations_val // dial_size
+            elif rotations_val > loc: # I wasted so much paper
+                count += ((rotations_val - loc - 1) // dial_size) + 1
+                if true_loc % dial_size == 0:
+                    count += 1
+            elif rotations_val == loc:
+                count += 1
+            loc = true_loc % dial_size
+        # But this is beautiful
         else:
-            change = (loc + int(line[1:]))
-            count += change // 100
-        loc = change % 100
-       
+            true_loc = (loc + rotations_val)
+            count += true_loc // dial_size
+            loc = true_loc % dial_size
+        
+        print('true_loc ', true_loc) 
         print('loc ', loc)
-        print('count ', count)
+        print('count ', count, end='\n\n')
 
     return count
 
