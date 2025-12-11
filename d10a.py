@@ -14,6 +14,7 @@ def read_input(filename):
 
     return lines
 
+
 def split_line(line):
     tt = line.maketrans("", "", "[](){}")
     ls = line.translate(tt).split(' ')
@@ -28,6 +29,7 @@ def split_line(line):
     j = tuple(map(int, ls[-1].split(",")))
     
     return m, bs, j
+
 
 def buttons_to_binary(buttons, num_bits):
     """
@@ -57,30 +59,32 @@ def buttons_to_binary(buttons, num_bits):
 
     return bbs
 
-counter = 1
 
 def solve_machine(lights, buttons, joltage):
-    global counter
+    """
+    BFS magic
+    """
     lights = lights.translate(lights.maketrans(".#", "01"))
     buttons = buttons_to_binary(buttons, len(lights))
     lights = int(lights, 2)
-    print(lights, buttons, joltage)
 
     q = Q.Queue()
     q.enqueue((0, []))
+    known_combos = {0}
 
     while not q.is_empty():
         button_combo, button_subset = q.dequeue()
         
         if button_combo == lights:
-            print(counter, len(button_subset), sep=': ')
-            counter += 1
             return len(button_subset)
 
         for button in buttons:
-            q.enqueue((button_combo ^ button, button_subset + [button]))
+            next_combo = button_combo ^ button
+            if next_combo not in known_combos:
+                known_combos.add(next_combo)
+                q.enqueue((next_combo, button_subset + [button]))
 
-
+    # not reachable if problem input is valid
     return None
 
 if __name__ == '__main__':
@@ -89,6 +93,4 @@ if __name__ == '__main__':
     lines = read_input(getfile)
 
     print(sum([solve_machine(*split_line(line)) for line in lines]))
-    #for line in lines:
-    #    solve_machine(*split_line(line))
-            
+
