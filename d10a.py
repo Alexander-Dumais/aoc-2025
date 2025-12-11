@@ -1,7 +1,9 @@
 # AOC 2025
 # Alexander Dumais
 # Dwight says 0 marks if you don't add your name to every file. Line < 80 columns
-# Day: 2a
+# Day: 10a
+
+from helper import Queue as Q
 
 def read_input(filename):
     lines = []
@@ -53,16 +55,33 @@ def buttons_to_binary(buttons, num_bits):
             base |= temp
         bbs.append(base)
 
-    print(bbs)
+    return bbs
 
+counter = 1
 
 def solve_machine(lights, buttons, joltage):
+    global counter
     lights = lights.translate(lights.maketrans(".#", "01"))
-    #print(lights, buttons, joltage)
-    buttons_to_binary(buttons, len(lights))
+    buttons = buttons_to_binary(buttons, len(lights))
+    lights = int(lights, 2)
+    print(lights, buttons, joltage)
 
-    #temp return val
-    return 1
+    q = Q.Queue()
+    q.enqueue((0, []))
+
+    while not q.is_empty():
+        button_combo, button_subset = q.dequeue()
+        
+        if button_combo == lights:
+            print(counter, len(button_subset), sep=': ')
+            counter += 1
+            return len(button_subset)
+
+        for button in buttons:
+            q.enqueue((button_combo ^ button, button_subset + [button]))
+
+
+    return None
 
 if __name__ == '__main__':
     getfile = input()
