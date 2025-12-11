@@ -4,16 +4,7 @@
 # Day: 10a
 
 from helper import Queue as Q
-
-def read_input(filename):
-    lines = []
-
-    with open(filename, 'r') as file:
-        for line in file:
-            lines.append(line.strip())
-
-    return lines
-
+from helper.read_input import *
 
 def split_line(line):
     tt = line.maketrans("", "", "[](){}")
